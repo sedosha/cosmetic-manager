@@ -33,6 +33,6 @@ Thumbs.db
 
 *.log
 
-# Uploaded images (optional)
+# Uploaded images 
 
-/uploads
+static/uploads
