@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyBox</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        BeautyBox
+    </div>
+
+    <div class="navbar-center">
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Поиск..."
+        >
+
+    <select id="filter-select">
+
+        <option value="all">
+            Все
+        </option>
+
+        <option value="expired">
+            Просроченные
+        </option>
+
+        <option value="warning">
+            Скоро истекают
+        </option>
+
+        <option value="Макияж">
+            Макияж
+        </option>
+
+        <option value="Уход для тела">
+            Уход для тела
+        </option>
+
+        <option value="Уход для лица">
+            Уход для лица
+        </option>
+
+        <option value="Волосы">
+            Волосы
+        </option>
+
+        <option value="Парфюмерия">
+            Парфюмерия
+        </option>
+
+    </select>
+
+        <button
+            class="main-add-btn"
+            onclick="openModal()"
+        >
+            Добавить
+        </button>
+
+    </div>
+
+    <div class="navbar-right">
+
+        <span id="username-display"></span>
+
+        <button
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Выйти
+        </button>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div id="products"></div>
+
+</div>
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Продукт</h2>
+
+            <button type="button" onclick="closeModal()">
+                ✕
+            </button>
+
+        </div>
+
+        <form id="product-form">
+            <input
+                type="file"
+                id="image"
+                accept="image/*"
+            >
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Название"
+            >
+
+            <input
+                type="text"
+                id="brand"
+                placeholder="Бренд"
+            >
+
+            <select id="category-select">
+
+                <option value="Макияж">
+                    Макияж
+                </option>
+
+                <option value="Уход для тела">
+                    Уход для тела
+                </option>
+
+                <option value="Уход для лица">
+                    Уход для лица
+                </option>
+
+                <option value="Волосы">
+                    Волосы
+                </option>
+
+                <option value="Парфюмерия">
+                    Парфюмерия
+                </option>
+
+                <option value="Свой вариант">
+                    Свой вариант
+                </option>
+
+            </select>
+
+            <input
+                type="text"
+                id="custom-category"
+                placeholder="Своя категория"
+                style="display:none;"
+            >
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Цена"
+            >
+
+            <input
+                type="number"
+                id="rating"
+                min="1"
+                max="10"
+                placeholder="Оценка (1-10)"
+            >
+
+            <input
+                type="number"
+                id="months_after_opening"
+                placeholder="Срок после вскрытия (месяцев)"
+            >
+
+            <label>Дата покупки</label>
+
+            <input
+                type="date"
+                id="purchase_date"
+            >
+
+            <label>Дата открытия</label>
+
+            <input
+                type="date"
+                id="open_date"
+            >
+
+            <label>Срок годности</label>
+
+            <input
+                type="date"
+                id="expire_date"
+            >
+
+            <button type="submit">
+                Сохранить
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    if (!localStorage.getItem('token')) {
+        window.location.href = '/login-page'
+    }
+</script>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>
